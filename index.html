@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your First DB App — IndexedDB Explorer</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="customer.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <p class="eyebrow">IndexedDB Fundamentals</p>
+      <h1>Your First DB App</h1>
+      <p class="subtitle">
+        Learn browser-native transactions, object stores, indexes, and cross-session persistence with the
+        <code>Customer</code> data access class.
+      </p>
+    </header>
+
+    <aside class="notice-banner" role="note">
+      <strong>Security Reminder:</strong> IndexedDB is unsecured client-side storage. Never store
+      confidential information or personal identifying information (PII) in a browser database. All
+      customer records shown below are fictional sample data.
+    </aside>
+
+    <section class="top-grid" aria-label="Database Controls and Notifications">
+      <section class="panel control-panel" aria-labelledby="control-heading">
+        <div class="panel-header">
+          <h2 id="control-heading">Control Panel</h2>
+          <span class="meta-pill" id="db-name-pill">customer_db</span>
+        </div>
+
+        <div class="button-row" role="group" aria-label="Database Actions">
+          <button id="load-db-btn" class="btn btn-primary" type="button">Load DB</button>
+          <button id="query-db-btn" class="btn btn-secondary" type="button">Query DB</button>
+          <button id="clear-db-btn" class="btn btn-danger" type="button" disabled>Clear DB</button>
+        </div>
+
+        <p class="state-readout">
+          State: <strong id="state-label">Initial App display</strong>
+        </p>
+      </section>
+
+      <section class="panel notification-panel" aria-labelledby="notification-heading">
+        <div class="panel-header">
+          <h2 id="notification-heading">Notification Panel</h2>
+          <span class="status-badge status-idle" id="notification-badge">Ready</span>
+        </div>
+
+        <div
+          class="notification-box"
+          id="notification-box"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          <span class="notification-text" id="notification-text">
+            Initializing application...
+          </span>
+          <span class="notification-time" id="notification-time"></span>
+        </div>
+      </section>
+    </section>
+
+    <section class="workspace-grid" aria-label="Query Results and Execution Log">
+      <section class="panel results-panel" aria-labelledby="results-heading">
+        <div class="panel-header">
+          <h2 id="results-heading">Query Results</h2>
+          <span class="meta-pill" id="results-count">0 rows</span>
+        </div>
+
+        <div class="scroll-region results-region" id="query-results" tabindex="0">
+          <p class="empty-state" id="results-empty">
+            No customers to display. Click Load DB to populate sample data, then click Query DB.
+          </p>
+        </div>
+      </section>
+
+      <section class="panel log-panel" aria-labelledby="log-heading">
+        <div class="panel-header">
+          <h2 id="log-heading">Execution &amp; Notification Log</h2>
+          <span class="meta-pill" id="log-count">0 / 500</span>
+        </div>
+
+        <div
+          class="scroll-region log-region"
+          id="log-output"
+          role="log"
+          aria-live="polite"
+          tabindex="0"
+        ></div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
